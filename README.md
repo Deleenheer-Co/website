@@ -23,12 +23,12 @@ De interactieve kaart en het sectornieuws laden pas wanneer de bezoeker ze opent
 
 ## Versies vergelijken
 
-De standaardversie wisselt tussen de twee gekozen portretten. Voeg een of meer opties toe aan de preview-URL.
+Elk teamlid heeft één portret in grijswaarden. Het portret krijgt kleur bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat.
+
+Voeg een of meer opties toe aan de preview-URL om de vacaturebeelden of de volgorde van de secties te vergelijken.
 
 | Optie | Wijziging |
 |---|---|
-| `?portret=zoom#team` | Zoomt in op het eerste portret bij aanwijzen. |
-| `?eveline=3603#team` | Toont Evelines andere tweede foto. |
 | `?dossierfoto=3579#vacatures` | Toont het alternatieve beeld voor dossierbeheerder. |
 | `?vacaturebeeld=uit#vacatures` | Toont beide vacatures zonder foto's. |
 | `?volgorde=verhaal-eerst` | Plaatst Ons verhaal voor Expertise, ook in de navigatie. |
