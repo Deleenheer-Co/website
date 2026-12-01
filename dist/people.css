@@ -16,34 +16,47 @@
 }
 .staff-portrait {
   display: block;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1.2;
   background: var(--soft);
+  --portrait-position: 50% 36%;
+}
+.staff-portrait img,
+.staff-portrait::after {
+  scale: var(--portrait-scale, 1);
+  transform-origin: var(--portrait-position);
 }
 .staff-portrait img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--portrait-position, 50% 36%);
-  transform-origin: var(--portrait-position, center);
-  filter: grayscale(1);
-  transition: filter .2s ease;
+  object-position: var(--portrait-position);
 }
-.staff-portrait img[src$="/aff-3561.jpg"] { --portrait-position: 1% 23%; scale: 1.5; }
-.staff-portrait img[src$="/aff-3458.jpg"] { --portrait-position: 52% 47%; scale: 1.12; }
-.staff-portrait img[src$="/aff-4053.jpg"] { --portrait-position: 98% 54%; scale: 1.11; }
-.staff-card[open] .staff-portrait img,
-.staff-card summary:focus-visible .staff-portrait img {
-  filter: grayscale(0);
+.staff-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: gray;
+  mix-blend-mode: color;
+  -webkit-mask: var(--portrait-mask) var(--portrait-position) / cover no-repeat;
+  mask: var(--portrait-mask) var(--portrait-position) / cover no-repeat;
+  transition: opacity .2s ease;
+}
+.staff-card[open] .staff-portrait::after,
+.staff-card summary:focus-visible .staff-portrait::after {
+  opacity: 0;
 }
 @media (hover: hover) {
-  .staff-card summary:hover .staff-portrait img {
-    filter: grayscale(0);
+  .staff-card summary:hover .staff-portrait::after {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .staff-portrait img { transition: none; }
+  .staff-portrait::after { transition: none; }
 }
 .staff-label {
   display: grid;

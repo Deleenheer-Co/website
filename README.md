@@ -23,7 +23,7 @@ De interactieve kaart en het sectornieuws laden pas wanneer de bezoeker ze opent
 
 ## Versies vergelijken
 
-Elk teamlid heeft één portret in grijswaarden. Het portret krijgt kleur bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat.
+Elk teamlid heeft één portret. De persoon blijft in kleur tegen een achtergrond in grijswaarden. Ook de achtergrond krijgt kleur bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat.
 
 Voeg een of meer opties toe aan de preview-URL om de vacaturebeelden of de volgorde van de secties te vergelijken.
 
