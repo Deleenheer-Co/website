@@ -1,0 +1,136 @@
+.staff-grid,
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px) clamp(20px, 2.8vw, 48px);
+}
+.staff-card summary,
+.job-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+.staff-card summary::-webkit-details-marker,
+.job-details summary::-webkit-details-marker {
+  display: none;
+}
+.staff-portrait {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.2;
+  background: var(--soft);
+}
+.staff-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  transition: opacity .32s ease, transform .45s ease;
+}
+.staff-portrait .portrait-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+@media (hover: hover) {
+  html:not([data-portrait="zoom"]) .staff-card summary:hover .portrait-hover {
+    opacity: 1;
+  }
+}
+html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hover {
+  opacity: 1;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-portrait="zoom"] .staff-card summary:hover img:first-child {
+    transform: scale(1.065);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-portrait="zoom"] .staff-card summary:focus-visible img:first-child {
+    transform: scale(1.065);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-portrait img { transition: none; }
+}
+.staff-label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  column-gap: 8px;
+  padding: 17px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.staff-name,
+.staff-publication h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+.staff-role {
+  grid-column: 1;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+.staff-label .expand {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.staff-bio {
+  margin-top: 14px;
+  font-size: 1rem;
+}
+.staff-card-text,
+.staff-publication {
+  border-top: 1px solid var(--line);
+}
+.staff-publication {
+  padding-top: 17px;
+}
+.staff-publication p {
+  margin: 16px 0 12px;
+}
+.jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.job-card {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.job-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+  margin-bottom: 25px;
+}
+.job-card h3 {
+  font-size: clamp(1.75rem, 2.8vw, 3.2rem);
+}
+.job-terms {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+.job-details { margin: 18px 0 10px; }
+.job-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-block: 1px solid var(--line);
+}
+.job-details h4 { margin: 22px 0 6px; }
+.job-details ul { margin: 0; padding-left: 1.2em; }
+.job-details li + li { margin-top: 5px; }
+.job-details[open] { padding-bottom: 10px; }
+.job-card .text-link { min-height: 44px; }
+@media (max-width: 850px) {
+  .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .jobs-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .staff-grid { grid-template-columns: 1fr; }
+}
