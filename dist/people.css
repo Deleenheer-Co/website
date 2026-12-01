@@ -26,9 +26,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 36%;
+  object-position: var(--portrait-position, 50% 36%);
+  transform-origin: var(--portrait-position, center);
   transition: opacity .32s ease, transform .45s ease;
 }
+.staff-portrait img[src$="/aff-3561.jpg"] { --portrait-position: 1% 23%; scale: 1.5; }
+.staff-portrait img[src$="/aff-3571.jpg"] { --portrait-position: 22% 7%; scale: 1.72; }
+.staff-portrait img[src$="/aff-3603.jpg"] { --portrait-position: left 17%; scale: 1.32; }
+.staff-portrait img[src$="/aff-3458.jpg"] { --portrait-position: 52% 47%; scale: 1.12; }
+.staff-portrait img[src$="/aff-3497.jpg"] { --portrait-position: 28.5% 54%; scale: 1.53; }
+.staff-portrait img[src$="/aff-4053.jpg"] { --portrait-position: 98% 54%; scale: 1.11; }
+.staff-portrait img[src$="/aff-4000.jpg"] { --portrait-position: 21% 52.5%; scale: 1.21; }
 .staff-portrait .portrait-hover {
   position: absolute;
   inset: 0;
@@ -78,18 +86,31 @@ html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hov
   grid-column: 2;
   grid-row: 1 / span 2;
 }
-.staff-bio {
-  margin-top: 14px;
+.staff-bio p {
+  padding-top: 14px;
   font-size: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .staff-card::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: clip;
+    transition: grid-template-rows .28s var(--ease), content-visibility .28s allow-discrete;
+  }
+  .staff-card[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  .staff-bio {
+    min-height: 0;
+    display: grid;
+    align-content: end;
+  }
 }
 .staff-card-text {
   border-top: 1px solid var(--line);
 }
-.staff-publication > .text-link {
-  margin-top: 12px;
-}
 @media (hover: none) {
-  html:not([data-portrait="zoom"]) .staff-publication details[open] .portrait-hover { opacity: 1; }
+  html:not([data-portrait="zoom"]) #johan-de-leenheer[open] .portrait-hover { opacity: 1; }
 }
 .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .job-card {

@@ -125,7 +125,7 @@
 .expertise,.team-section,.careers-section {background:#fff}
 .office-section,.insights-section,.contact-section {background:var(--soft)}
 .family-layout {grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center}
-.office-photo img {width:100%;height:auto;max-height:max(570px,30vw);aspect-ratio:4/4.4;object-fit:cover;filter:saturate(.45) contrast(.96)}
+.office-photo img {width:100%;height:auto;max-height:max(570px,30vw);aspect-ratio:4/4.4;object-fit:cover}
 @media (min-width:761px) {
   .office-photo img {object-position:50% 30%}
 }
