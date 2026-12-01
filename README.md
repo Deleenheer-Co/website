@@ -25,10 +25,11 @@ De interactieve kaart en het sectornieuws laden pas wanneer de bezoeker ze opent
 
 Elk teamlid heeft één portret. De persoon blijft in kleur tegen een achtergrond in grijswaarden. Ook de achtergrond krijgt kleur bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat.
 
-Voeg een of meer opties toe aan de preview-URL om de vacaturebeelden of de volgorde van de secties te vergelijken.
+Voeg een of meer opties toe aan de preview-URL om de teamportretten, vacaturebeelden of volgorde van de secties te vergelijken.
 
 | Optie | Wijziging |
 |---|---|
+| `?portret=grijs-bij-hover#team` | Toont het volledige portret in kleur. Bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat wordt de hele foto grijs. |
 | `?dossierfoto=3579#vacatures` | Toont het alternatieve beeld voor dossierbeheerder. |
 | `?vacaturebeeld=uit#vacatures` | Toont beide vacatures zonder foto's. |
 | `?volgorde=verhaal-eerst` | Plaatst Ons verhaal voor Expertise, ook in de navigatie. |

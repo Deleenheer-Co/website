@@ -44,15 +44,22 @@
   mix-blend-mode: color;
   -webkit-mask: var(--portrait-mask) var(--portrait-position) / cover no-repeat;
   mask: var(--portrait-mask) var(--portrait-position) / cover no-repeat;
+  opacity: var(--portrait-idle-opacity, 1);
   transition: opacity .2s ease;
+}
+[data-portret="grijs-bij-hover"] .staff-portrait::after {
+  -webkit-mask: none;
+  mask: none;
+  --portrait-idle-opacity: 0;
+  --portrait-active-opacity: 1;
 }
 .staff-card[open] .staff-portrait::after,
 .staff-card summary:focus-visible .staff-portrait::after {
-  opacity: 0;
+  opacity: var(--portrait-active-opacity, 0);
 }
 @media (hover: hover) {
   .staff-card summary:hover .staff-portrait::after {
-    opacity: 0;
+    opacity: var(--portrait-active-opacity, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
