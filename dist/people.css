@@ -63,8 +63,7 @@ html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hov
   padding: 17px 0 12px;
   border-bottom: 1px solid var(--line);
 }
-.staff-name,
-.staff-publication h3 {
+.staff-name {
   font-size: clamp(1.25rem, 1.7vw, 1.7rem);
   line-height: 1.18;
   letter-spacing: -.035em;
@@ -83,15 +82,14 @@ html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hov
   margin-top: 14px;
   font-size: 1rem;
 }
-.staff-card-text,
-.staff-publication {
+.staff-card-text {
   border-top: 1px solid var(--line);
 }
-.staff-publication {
-  padding-top: 17px;
+.staff-publication > .text-link {
+  margin-top: 12px;
 }
-.staff-publication p {
-  margin: 16px 0 12px;
+@media (hover: none) {
+  html:not([data-portrait="zoom"]) .staff-publication details[open] .portrait-hover { opacity: 1; }
 }
 .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .job-card {
