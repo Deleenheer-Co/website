@@ -13,6 +13,7 @@ from email.utils import formatdate, make_msgid
 from http import HTTPStatus
 from pathlib import Path
 from wsgiref.util import FileWrapper
+from webwin import news_response
 
 
 OFFICE = "kantoor@deleenheer.be"
@@ -94,6 +95,8 @@ def create_message(content_type, raw):
 
 
 def handle(environ, start_response, *, deliver=office_mail):
+    if environ.get("PATH_INFO") == "/api/sectornieuws":
+        return news_response(environ, start_response, origins=ORIGINS)
     origin = environ.get("HTTP_ORIGIN", "")
     headers = [("Content-Type", "application/json; charset=utf-8"), ("Cache-Control", "no-store"), ("Vary", "Origin")]
     if origin in ORIGINS:
@@ -144,7 +147,11 @@ def directory_version(root):
 if __name__ == "__main__":
     import argparse
     import tempfile
-    from wsgiref.simple_server import make_server
+    from socketserver import ThreadingMixIn
+    from wsgiref.simple_server import WSGIServer, make_server
+
+    class PreviewServer(ThreadingMixIn, WSGIServer):
+        daemon_threads = True
 
     parser = argparse.ArgumentParser(description="Preview the site with local mail capture.")
     parser.add_argument("--port", type=int, default=4175)
@@ -157,7 +164,7 @@ if __name__ == "__main__":
 
         def preview(environ, start_response):
             path = environ["PATH_INFO"]
-            if path == "/api/forms":
+            if path in {"/api/forms", "/api/sectornieuws"}:
                 return handle(environ, start_response, deliver=capture)
             if path == "/__dev-version" and environ["REQUEST_METHOD"] == "GET":
                 start_response("200 OK", [("Content-Type", "application/json; charset=utf-8"), ("Cache-Control", "no-store")])
@@ -187,7 +194,7 @@ if __name__ == "__main__":
             start_response("200 OK", headers)
             return body
 
-        with make_server("127.0.0.1", options.port, preview) as server:
+        with make_server("127.0.0.1", options.port, preview, server_class=PreviewServer) as server:
             print(f"http://127.0.0.1:{server.server_port}/ — local-only mail capture in {directory}", flush=True)
             try:
                 server.serve_forever()
