@@ -125,9 +125,29 @@
 .expertise,.team-section,.careers-section {background:#fff}
 .office-section,.insights-section,.contact-section {background:var(--soft)}
 .family-layout {grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center}
-.office-photo img {width:100%;height:auto;max-height:max(570px,30vw);aspect-ratio:4/4.4;object-fit:cover}
+.office-photo {
+  position:relative;
+  isolation:isolate;
+  --office-mask:url("assets/aff-3771-mask.png");
+  --office-position:50% 50%;
+}
+.office-photo img {width:100%;height:auto;max-height:max(570px,30vw);aspect-ratio:4/4.4;object-fit:cover;object-position:var(--office-position)}
+.office-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:gray;
+  mix-blend-mode:color;
+  -webkit-mask:var(--office-mask) var(--office-position) / cover no-repeat;
+  mask:var(--office-mask) var(--office-position) / cover no-repeat;
+  transition:opacity .2s ease;
+}
+@media (hover:hover) {
+  .office-photo:hover::after {opacity:0}
+}
 @media (min-width:761px) {
-  .office-photo img {object-position:50% 30%}
+  .office-photo {--office-mask:url("assets/aff-3733-mask.png");--office-position:50% 30%}
 }
 .family-text {grid-template-columns:1fr;gap:16px;max-width:55ch}
 .family-principles {margin-top:clamp(45px,6vw,90px)}
