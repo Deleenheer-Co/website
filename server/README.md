@@ -10,7 +10,7 @@ Start met Python 3.10 of hoger en Make vanuit de projectmap.
 make dev
 ```
 
-Open de getoonde URL. Deze preview bedient de site en de formulieren samen. Berichten komen als `.eml` in een tijdelijke privémap op deze computer. De server toont het pad bij het starten en verwijdert de map bij normaal afsluiten. Gebruik fictieve testgegevens.
+Open de getoonde URL. Deze preview bedient de site en de formulieren samen en ververst de pagina automatisch wanneer een bestand in `dist/` wijzigt. Berichten komen als `.eml` in een tijdelijke privémap op deze computer. De server toont het pad bij het starten en verwijdert de map bij normaal afsluiten. Gebruik fictieve testgegevens.
 
 ```sh
 make test

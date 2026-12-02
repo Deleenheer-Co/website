@@ -1,8 +1,10 @@
 import io
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from forms import OFFICE, handle
+from forms import OFFICE, directory_version, handle
 
 
 def submit(values, files=None, deliver=None):
@@ -40,6 +42,14 @@ class FormTests(unittest.TestCase):
         def unavailable(message):
             raise OSError("Relay unavailable")
         self.assertEqual(submit(dict(kind="contact", name="Test", email="a@example.com", topic="Kennismaking", message="Mijn vraag"), deliver=unavailable)[0], "503")
+
+    def test_directory_version_changes_when_a_file_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            asset = Path(directory) / "index.html"
+            asset.write_text("before")
+            before = directory_version(Path(directory))
+            asset.write_text("after save")
+            self.assertNotEqual(directory_version(Path(directory)), before)
 
 
 if __name__ == "__main__":

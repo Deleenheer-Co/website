@@ -10,7 +10,7 @@ Start vanuit de projectmap met Python 3.10 of hoger en Make.
 make dev
 ```
 
-Open http://127.0.0.1:4176. Het commando voert eerst de formuliertests uit en start daarna de lokale server. Bewerk de bestanden in `dist/` en ververs de pagina om je wijzigingen te zien. Herstart de server na wijzigingen aan `server/forms.py`.
+Open http://127.0.0.1:4176. Het commando voert eerst de formuliertests uit en start daarna de lokale server. Bewerk bestanden in `dist/`; de pagina ververst automatisch na een wijziging. Herstart de server na wijzigingen aan `server/forms.py`.
 
 Testberichten komen als `.eml` in de tijdelijke map die de server bij het opstarten toont. Met `Ctrl+C` stop je de server en wordt die map opgeruimd. Kies een andere poort met `make dev PORT=4180`, of voer alleen de tests uit met `make test`.
 
