@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
+ORIGINS = {"https://deleenheer-co.github.io", "https://deleenheer.be", "https://www.deleenheer.be"}
 SOURCE = "https://www.webwin.be/new-flashes"
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 ARTICLE_URL = re.compile(re.escape(SOURCE) + "/" + SLUG)
@@ -249,7 +250,7 @@ def article_image(url):
     return None
 
 
-def news_response(environ, start_response, *, origins=()):
+def news_response(environ, start_response, *, origins=ORIGINS):
     headers = [("Content-Type", "application/json; charset=utf-8"), ("Cache-Control", "no-store"), ("Vary", "Origin")]
     origin = environ.get("HTTP_ORIGIN")
     if origin and origin in origins:
