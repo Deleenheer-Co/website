@@ -46,19 +46,6 @@ mapDetails.addEventListener('toggle', () => {
   host.append(frame);
 });
 
-const applicationPanel = document.querySelector('#solliciteren');
-function openApplication() {
-  if (location.hash === '#solliciteren') applicationPanel.open = true;
-}
-document.querySelectorAll('[data-job]').forEach(link => link.addEventListener('click', () => {
-  applicationPanel.open = true;
-  const role = applicationPanel.querySelector('[name="role"]');
-  role.value = link.dataset.job;
-  role.focus({ preventScroll: true });
-}));
-window.addEventListener('hashchange', openApplication);
-openApplication();
-
 function openPrivacy() {
   if (window.location.hash === '#privacy') document.querySelector('#privacy details').open = true;
 }
