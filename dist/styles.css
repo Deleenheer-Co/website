@@ -244,7 +244,7 @@
 .site-footer .footer-legal {grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
 .site-footer a:hover {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px) {
-  .desktop-nav {display:none}
+  .desktop-nav,.family-principles {display:none}
   .masthead {
     --bar-height:78px;
     display:grid;
