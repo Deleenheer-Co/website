@@ -4,7 +4,7 @@
     const scroller = document.scrollingElement;
     if (!scroller || !document.getElementById('main') || document.querySelector('.page-scrollbar')) return;
 
-    const forcedColors = window.matchMedia('(forced-colors: active)');
+    const nativeScrollbar = window.matchMedia('(forced-colors: active), (pointer: coarse)');
     const track = document.createElement('div');
     const thumb = document.createElement('div');
     track.className = 'page-scrollbar';
@@ -54,7 +54,7 @@
     function update() {
       frame = 0;
       range = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
-      if (forcedColors.matches || range <= 1) {
+      if (nativeScrollbar.matches || range <= 1) {
         endDrag();
         track.hidden = true;
         root.classList.remove('has-overlay-scrollbar');
@@ -92,7 +92,7 @@
     }
 
     track.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || forcedColors.matches) return;
+      if (!event.isPrimary || event.button !== 0 || nativeScrollbar.matches) return;
       event.preventDefault();
       usePointerInput();
       if (frame) cancelAnimationFrame(frame);
@@ -131,7 +131,7 @@
     window.addEventListener('resize', requestUpdate);
     window.visualViewport?.addEventListener('resize', requestUpdate);
     document.addEventListener('load', requestUpdate, true);
-    forcedColors.addEventListener('change', requestUpdate);
+    nativeScrollbar.addEventListener('change', requestUpdate);
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(requestUpdate);
       observer.observe(root);
