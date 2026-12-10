@@ -10,9 +10,9 @@
   <meta property="og:description" content="Je verwelkomt klanten en ondersteunt je collega’s bij de dagelijkse administratie en de voorbereiding van de boekhouding.">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000035'/%3E%3Ctext x='14' y='47' fill='%23ffffff' font-family='Georgia' font-size='47'%3Ed%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=f8c5ffa9eb">
-  <link rel="stylesheet" href="vacatures.css?v=02685e57e2">
+  <link rel="icon" type="image/svg+xml" href="assets/badge.svg">
+  <link rel="stylesheet" href="styles.css?v=4ba54d13dd">
+  <link rel="stylesheet" href="vacatures.css?v=243c0fd671">
   <link rel="stylesheet" href="scrollbar.css?v=379bcc3791">
   <noscript><style>
     @media (max-width:900px) {
@@ -21,9 +21,9 @@
       .masthead .desktop-nav { display:flex; flex-wrap:wrap; gap:2px 16px }
     }
   </style></noscript>
-  <script src="sollicitatie.js?v=4a63b172a3" defer></script>
+  <script src="sollicitatie.js?v=cd692de684" defer></script>
   <script src="navigation.js?v=81b2f09c2e" defer></script>
-  <script src="scrollbar.js?v=d6950616d7" defer></script>
+  <script src="scrollbar.js?v=ac55d30ca3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Naar de inhoud</a>
@@ -90,16 +90,31 @@
           <p>Velden met een * zijn verplicht. Upload documenten als pdf van maximaal 4 MB per bestand.</p>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
           <input type="hidden" name="role" value="Administratief medewerker">
-          <div class="form-row"><div class="field"><label for="job-firstName">Voornaam<small aria-hidden="true">*</small></label><input id="job-firstName" name="firstName" type="text" autocomplete="given-name" required maxlength="100"><small class="field-error" id="job-firstName-error" hidden></small></div><div class="field"><label for="job-lastName">Achternaam<small aria-hidden="true">*</small></label><input id="job-lastName" name="lastName" type="text" autocomplete="family-name" required maxlength="100"><small class="field-error" id="job-lastName-error" hidden></small></div></div>
-          <div class="form-row"><div class="field"><label for="job-email">E-mailadres<small aria-hidden="true">*</small></label><input id="job-email" name="email" type="email" autocomplete="email" required maxlength="200"><small class="field-error" id="job-email-error" hidden></small></div><div class="field"><label for="job-phone">Telefoonnummer<small aria-hidden="true">*</small></label><input id="job-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"><small class="field-error" id="job-phone-error" hidden></small></div></div>
-          <div class="form-row">
-            <div class="field"><label for="job-cv">Cv<small aria-hidden="true">*</small></label><input id="job-cv" name="cv" type="file" accept="application/pdf,.pdf" required><small class="field-error" id="job-cv-error" hidden></small></div>
-            <div class="field"><label for="job-letter">Motivatiebrief <small>optioneel</small></label><input id="job-letter" name="motivation" type="file" accept="application/pdf,.pdf"><small class="field-error" id="job-letter-error" hidden></small></div>
+          <div class="form-row name-row" role="group" aria-label="Naam"><div class="field text-entry"><label for="job-firstName"><svg class="application-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg?v=8a7ee4fbc6#person"></use></svg><span>Voornaam</span></label><input id="job-firstName" placeholder="Voornaam *" name="firstName" type="text" autocomplete="given-name" required maxlength="100"><small class="field-error" id="job-firstName-error" hidden></small></div><div class="field text-entry"><label for="job-lastName"><span>Achternaam</span></label><input id="job-lastName" placeholder="Achternaam *" name="lastName" type="text" autocomplete="family-name" required maxlength="100"><small class="field-error" id="job-lastName-error" hidden></small></div></div>
+          <div class="form-row"><div class="field text-entry"><label for="job-email"><svg class="application-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg?v=8a7ee4fbc6#email"></use></svg><span>E-mailadres</span></label><input id="job-email" placeholder="E-mailadres *" name="email" type="email" autocomplete="email" required maxlength="200"><small class="field-error" id="job-email-error" hidden></small></div><div class="field text-entry"><label for="job-phone"><svg class="application-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg?v=8a7ee4fbc6#phone"></use></svg><span>Telefoonnummer</span></label><input id="job-phone" placeholder="Telefoonnummer *" name="phone" type="tel" autocomplete="tel" required maxlength="40"><small class="field-error" id="job-phone-error" hidden></small></div></div>
+          <div class="form-row attachment-row">
+            <div class="field"><div class="upload-row">
+              <svg class="application-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg?v=8a7ee4fbc6#document"></use></svg>
+              <label class="upload-action" for="job-cv"><span>Cv</span><input id="job-cv" name="cv" type="file" accept="application/pdf,.pdf" required></label>
+              <small>*</small>
+              <div class="upload-selection">
+                <span class="upload-filename"></span>
+                <button class="remove-attachment" type="button" aria-label="Cv verwijderen" hidden><span aria-hidden="true">×</span></button>
+              </div>
+            </div><small class="field-error" id="job-cv-error" hidden></small></div>
+            <div class="field"><div class="upload-row">
+              <svg class="application-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg?v=8a7ee4fbc6#pen"></use></svg>
+              <label class="upload-action" for="job-letter"><span>Motivatiebrief</span><input id="job-letter" name="motivation" type="file" accept="application/pdf,.pdf"></label>
+              <small>optioneel</small>
+              <div class="upload-selection">
+                <span class="upload-filename"></span>
+                <button class="remove-attachment" type="button" aria-label="Motivatiebrief verwijderen" hidden><span aria-hidden="true">×</span></button>
+              </div>
+            </div><small class="field-error" id="job-letter-error" hidden></small></div>
           </div>
-          <button class="button" type="submit" disabled>Verstuur sollicitatie</button>
+          <button class="button" type="submit" disabled>Verstuur sollicitatie<svg class="application-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg?v=8a7ee4fbc6#send"></use></svg></button>
           <p class="form-status" role="status" data-delivery-status hidden></p>
-          <noscript><p>Schakel JavaScript in om dit formulier te versturen, of solliciteer via het e-mailadres hieronder.</p></noscript>
-          <p class="form-note">Rechtstreeks solliciteren kan ook via <a href="mailto:gilleskindt@outlook.com">gilleskindt@outlook.com</a>. Voeg je cv toe en eventueel een motivatiebrief.</p>
+          <noscript><p>Schakel JavaScript in om dit formulier te versturen, of mail je sollicitatie naar <a href="mailto:kantoor@deleenheer.be">kantoor@deleenheer.be</a>.</p></noscript>
         </form>
         <div class="application-confirmation" hidden>
           <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m13 22 6 6 12-13" stroke-width="2"/></svg>
@@ -111,8 +126,8 @@
   </main>
   <footer class="site-footer">
     <a class="brand" href="./#home"><img src="assets/logo.svg" width="617" height="103" alt="De Leenheer &amp; C° Accountancy"></a>
-    <div class="footer-links"><a href="tel:+3251224689">+32 51 22 46 89</a><a href="mailto:kantoor@deleenheer.be">kantoor@deleenheer.be</a><a href="https://www.linkedin.com/company/de-leenheer-c%C2%B0/" rel="noopener noreferrer" target="_blank">LinkedIn</a></div>
-    <div class="footer-legal"><span>© <span data-year>2026</span> De Leenheer &amp; C°</span><a href="./#privacy">Privacy &amp; disclaimer</a><span>BE 0828.181.842</span></div>
+    <div class="footer-links"><a href="tel:+3251224689"><svg aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg#phone"></use></svg>+32 51 22 46 89</a><a href="mailto:kantoor@deleenheer.be"><svg aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg#email"></use></svg>kantoor@deleenheer.be</a><a href="https://www.linkedin.com/company/de-leenheer-c%C2%B0/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false"><use href="assets/contact-icons.svg#linkedin"></use></svg>LinkedIn</a></div>
+    <div class="footer-legal"><span>© <span data-year>2026</span> De Leenheer &amp; C°</span><a href="privacy.html">Privacy &amp; disclaimer</a><span>BE 0828.181.842</span></div>
   </footer>
 </body>
 </html>

@@ -136,3 +136,8 @@ html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hov
 @media (max-width: 500px) {
   .staff-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width:500px) {
+  .job-card {padding-top:16px}
+  .job-photo {margin-bottom:16px}
+}
