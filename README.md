@@ -10,16 +10,18 @@ Start vanuit de projectmap met Python 3.10 of hoger en Make.
 make dev
 ```
 
-Open http://127.0.0.1:4176. Het commando voert eerst de formuliertests uit en start daarna de lokale server. Bewerk bestanden in `dist/`; de pagina ververst automatisch na een wijziging. Herstart de server na wijzigingen aan `server/forms.py`.
+Open http://127.0.0.1:4176. Het commando voert de servertests uit en start de lokale website met haar API. Na wijzigingen in `dist/` ververst de pagina automatisch. Herstart de server na wijzigingen in `server/`.
 
-Testberichten komen als `.eml` in de tijdelijke map die de server bij het opstarten toont. Met `Ctrl+C` stop je de server en wordt die map opgeruimd. Kies een andere poort met `make dev PORT=4180`, of voer alleen de tests uit met `make test`.
+Met `Ctrl+C` stop je de server. Kies een andere poort met `make dev PORT=4180`, of voer alleen de tests uit met `make test`.
 
 ## Website
 
 De homepage toont de groepsfoto AFF_3935 uit de shoot van AF-Fotografie. De navigatie volgt Expertise, Ons verhaal, Team, Inzichten, Vacatures en Contact. Teamleden hebben een uitklapbaar profiel. Johan wordt vermeld bij het team en bij zijn publicatie met Pascale.
 
-De foto's uit de selectie van het kantoor staan als verkleinde JPEG-bestanden in `dist/assets/`. De [serverhandleiding](server/README.md) beschrijft de bezorging van contactberichten en sollicitaties met bijlagen.
-De interactieve kaart en het sectornieuws laden pas wanneer de bezoeker ze opent. De pagina gebruikt zelf geen bezoekersanalyse.
+De foto's uit de selectie van het kantoor staan als verkleinde JPEG-bestanden in `dist/assets/`. De [serverhandleiding](server/README.md) beschrijft de verwerking van sollicitaties.
+De interactieve kaart laadt wanneer de bezoeker ze opent. Bij elk bezoek toont de homepage de twee nieuwste artikels van WebWin. Het [overzicht met sectornieuws](dist/sectornieuws.html) haalt bij het openen en bij elke paginawissel de gekozen pagina op. Voor elke zichtbare nieuwskaart leest het eigen nieuwseindpunt het adres van de foto uit de HTML-head van het bronartikel, als die foto beschikbaar is.
+
+Wie een titel aanklikt, leest het artikel op de website van De Leenheer. Bij het openen van de artikelpagina vraagt de site de volledige tekst afzonderlijk op. De pagina gebruikt zelf geen bezoekersanalyse.
 
 ## Versies vergelijken
 
@@ -39,4 +41,6 @@ De huisstijl, bestaande profielen en kantoorinformatie komen van [de oorspronkel
 
 ## Hosting
 
-De workflow `.github/workflows/pages.yml` publiceert wijzigingen aan `dist/` op `main` naar [de GitHub Pages-website](https://deleenheer-co.github.io/website/). De configuratie van de eerdere Sites-preview staat in `.openai/hosting.json`. De lokale ontwikkelserver gebruikt testmail. Voor rechtstreekse bezorging op de publieke site is het [formulier-eindpunt van het kantoor](server/README.md) nodig.
+De workflow `.github/workflows/pages.yml` publiceert wijzigingen aan `dist/` op `main` naar [de GitHub Pages-website](https://deleenheer-co.github.io/website/). De configuratie van de eerdere Sites-preview staat in `.openai/hosting.json`. De vacaturepagina’s versturen sollicitaties via FormSubmit.app op zowel lokale als statische hosting. Zie de [serverhandleiding](server/README.md) voor het formulierdashboard.
+
+Op een eigen webserver gebruikt de site standaard `/api/sectornieuws` op dezelfde host. GitHub Pages bedient alleen de statische website. Voor live nieuws op Pages is een apart, bereikbaar HTTPS-eindpunt nodig. Stel het adres in via `office-news-url` op de homepage, het nieuwsoverzicht en de artikelpagina. De [serverhandleiding](server/README.md#live-sectornieuws) beschrijft de configuratie.
