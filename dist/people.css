@@ -33,7 +33,8 @@
   object-fit: cover;
   object-position: var(--portrait-position);
 }
-.staff-portrait::after {
+.staff-portrait::after,
+.job-photo::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -51,17 +52,19 @@
   --portrait-idle-opacity: 0;
   --portrait-active-opacity: 1;
 }
+.job-card:focus-visible .job-photo::after,
 .staff-card[open] .staff-portrait::after,
 .staff-card summary:focus-visible .staff-portrait::after {
   opacity: var(--portrait-active-opacity, 0);
 }
 @media (hover: hover) {
+  .job-card:hover .job-photo::after,
   .staff-card summary:hover .staff-portrait::after {
     opacity: var(--portrait-active-opacity, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .staff-portrait::after { transition: none; }
+  .staff-portrait::after, .job-photo::after { transition: none; }
 }
 .staff-label {
   display: grid;
@@ -115,11 +118,17 @@
   padding-top: 22px;
 }
 .job-photo {
-  width: 100%;
-  height: auto;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  --portrait-position: center;
   aspect-ratio: 2;
-  object-fit: cover;
   margin-bottom: 25px;
+}
+.job-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .job-card h3 {
   font-size: clamp(1.75rem, 2.8vw, 3.2rem);
