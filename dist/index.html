@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/badge.svg">
   <link rel="stylesheet" href="styles.css?v=f8c5ffa9eb">
-  <link rel="stylesheet" href="people.css?v=34855b91aa">
+  <link rel="stylesheet" href="people.css?v=8310c9064c">
   <link rel="stylesheet" href="scrollbar.css?v=379bcc3791">
   <noscript><style>
     [data-news-status] { display:none }
@@ -33,7 +33,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Naar de inhoud</a>
-  <header class="masthead">
+  <header class="masthead home-masthead">
     <a class="brand" href="#home" aria-label="De Leenheer &amp; C°, naar boven"><img src="assets/logo.svg" width="617" height="103" alt="De Leenheer &amp; C° Accountancy"></a>
     <button class="explore-toggle" type="button" aria-expanded="false" aria-controls="mobile-explore" aria-label="Menu"><span class="explore-icon" aria-hidden="true"></span></button>
     <div class="menu-reveal">
@@ -145,16 +145,18 @@
       <div class="section-top"><h2 class="eyebrow" id="insights-title">Inzichten</h2></div>
       <div class="insights-grid">
         <a class="publication" href="https://www.larcier-intersentia.com/nl/familie-bedrijf-de-overdracht-9789400012011.html" aria-labelledby="book-action book-title">
-          <p class="publication-tag">Publicatie van ons kantoor</p>
-          <div class="publication-copy">
-            <h3>Wat is uw bedrijf waard?</h3>
-            <p>Wanneer de volgende generatie het familiebedrijf overneemt, komt ook de waardering op tafel. Pascale en Johan De Leenheer bespreken die vraag in hun hoofdstuk ‘Waardering van ondernemingen’.</p>
+          <div class="publication-details">
+            <p class="publication-tag">Publicatie van ons kantoor</p>
+            <div class="publication-copy">
+              <h3>Wat is uw bedrijf waard?</h3>
+              <p>Wanneer de volgende generatie het familiebedrijf overneemt, komt ook de waardering op tafel. Pascale en Johan De Leenheer bespreken die vraag in hun hoofdstuk ‘Waardering van ondernemingen’.</p>
+            </div>
+            <p class="publication-reference"><cite id="book-title">Het (familie)bedrijf &amp; De overdracht</cite><small>Intersentia · 2020 · <span>p. 123–140</span></small></p>
+            <span class="button text-link book-action" id="book-action">Bekijk het boek bij de uitgever</span>
           </div>
-          <figure class="publication-book">
-            <div class="book-jacket"><img src="assets/boek-het-familiebedrijf.jpg" width="307" height="460" alt="" loading="lazy"></div>
-            <figcaption><cite id="book-title">Het (familie)bedrijf &amp; De overdracht</cite><small>Intersentia · 2020 · <span>p. 123–140</span></small></figcaption>
-          </figure>
-          <span class="button book-action" id="book-action">Bekijk het boek bij de uitgever</span>
+          <div class="book-jacket">
+            <img src="assets/boek-het-familiebedrijf-hd.jpg" width="1024" height="1534" alt="" loading="lazy">
+          </div>
         </a>
         <section class="news-previews" aria-labelledby="news-heading">
           <h3 class="news-heading" id="news-heading">Sectornieuws</h3>
@@ -172,7 +174,7 @@
             </template>
             <noscript><p>Schakel JavaScript in om de nieuwsberichten te bekijken.</p></noscript>
           </div>
-          <a class="button news-archive-link" href="sectornieuws.html">Alle nieuwsberichten bekijken</a>
+          <a class="button text-link news-archive-link" href="sectornieuws.html">Alle nieuwsberichten bekijken</a>
         </section>
       </div>
     </section>
