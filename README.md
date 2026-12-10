@@ -25,12 +25,13 @@ Wie een titel aanklikt, leest het artikel op de website van De Leenheer. Bij het
 
 ## Versies vergelijken
 
-De standaardversie wisselt tussen de twee gekozen portretten. Voeg een of meer opties toe aan de preview-URL.
+Elk teamlid heeft één portret. De persoon blijft in kleur tegen een achtergrond in grijswaarden. Ook de achtergrond krijgt kleur bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat.
+
+Voeg een of meer opties toe aan de preview-URL om de teamportretten, vacaturebeelden of volgorde van de secties te vergelijken.
 
 | Optie | Wijziging |
 |---|---|
-| `?portret=zoom#team` | Zoomt in op het eerste portret bij aanwijzen. |
-| `?eveline=3603#team` | Toont Evelines andere tweede foto. |
+| `?portret=grijs-bij-hover#team` | Toont het volledige portret in kleur. Bij aanwijzen, bij toetsenbordfocus of zolang het profiel openstaat wordt de hele foto grijs. |
 | `?dossierfoto=3579#vacatures` | Toont het alternatieve beeld voor dossierbeheerder. |
 | `?vacaturebeeld=uit#vacatures` | Toont beide vacatures zonder foto's. |
 | `?volgorde=verhaal-eerst` | Plaatst Ons verhaal voor Expertise, ook in de navigatie. |

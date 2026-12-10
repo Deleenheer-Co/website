@@ -15,51 +15,53 @@
 .staff-portrait {
   display: block;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1.2;
   background: var(--soft);
+  --portrait-position: 50% 36%;
+}
+.staff-portrait img,
+.staff-portrait::after {
+  scale: var(--portrait-scale, 1);
+  transform-origin: var(--portrait-position);
 }
 .staff-portrait img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--portrait-position, 50% 36%);
-  transform-origin: var(--portrait-position, center);
-  transition: opacity .32s ease, transform .45s ease;
+  object-position: var(--portrait-position);
 }
-.staff-portrait img[src$="/aff-3561.jpg"] { --portrait-position: 1% 23%; scale: 1.5; }
-.staff-portrait img[src$="/aff-3571.jpg"] { --portrait-position: 22% 7%; scale: 1.72; }
-.staff-portrait img[src$="/aff-3603.jpg"] { --portrait-position: left 17%; scale: 1.32; }
-.staff-portrait img[src$="/aff-3458.jpg"] { --portrait-position: 52% 47%; scale: 1.12; }
-.staff-portrait img[src$="/aff-3497.jpg"] { --portrait-position: 28.5% 54%; scale: 1.53; }
-.staff-portrait img[src$="/aff-4053.jpg"] { --portrait-position: 98% 54%; scale: 1.11; }
-.staff-portrait img[src$="/aff-4000.jpg"] { --portrait-position: 21% 52.5%; scale: 1.21; }
-.staff-portrait .portrait-hover {
+.staff-portrait::after {
+  content: "";
   position: absolute;
   inset: 0;
-  opacity: 0;
+  pointer-events: none;
+  background: gray;
+  mix-blend-mode: color;
+  -webkit-mask: var(--portrait-mask) var(--portrait-position) / cover no-repeat;
+  mask: var(--portrait-mask) var(--portrait-position) / cover no-repeat;
+  opacity: var(--portrait-idle-opacity, 1);
+  transition: opacity .2s ease;
+}
+[data-portret="grijs-bij-hover"] .staff-portrait::after {
+  -webkit-mask: none;
+  mask: none;
+  --portrait-idle-opacity: 0;
+  --portrait-active-opacity: 1;
+}
+.staff-card[open] .staff-portrait::after,
+.staff-card summary:focus-visible .staff-portrait::after {
+  opacity: var(--portrait-active-opacity, 0);
 }
 @media (hover: hover) {
-  html:not([data-portrait="zoom"]) .staff-card summary:hover .portrait-hover {
-    opacity: 1;
-  }
-}
-html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hover {
-  opacity: 1;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html[data-portrait="zoom"] .staff-card summary:hover img:first-child {
-    transform: scale(1.065);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html[data-portrait="zoom"] .staff-card summary:focus-visible img:first-child {
-    transform: scale(1.065);
+  .staff-card summary:hover .staff-portrait::after {
+    opacity: var(--portrait-active-opacity, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .staff-portrait img { transition: none; }
+  .staff-portrait::after { transition: none; }
 }
 .staff-label {
   display: grid;
@@ -106,9 +108,6 @@ html:not([data-portrait="zoom"]) .staff-card summary:focus-visible .portrait-hov
 }
 .staff-card-text {
   border-top: 1px solid var(--line);
-}
-@media (hover: none) {
-  html:not([data-portrait="zoom"]) #johan-de-leenheer[open] .portrait-hover { opacity: 1; }
 }
 .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .job-card {
