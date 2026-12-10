@@ -391,7 +391,6 @@ a.contact-entry:hover > span {text-decoration:underline;text-underline-offset:4p
   .masthead>.brand {grid-area:1/1}
   .menu-reveal {grid-area:2/1/3/-1}
   .mobile-explore {padding-block:0}
-  .masthead.is-exploring {background:var(--paper)}
   .mobile-explore a {border-top:1px solid var(--line);min-height:48px}
 }
 @media (max-width:600px) {
