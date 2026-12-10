@@ -588,3 +588,11 @@ a.contact-entry:hover > span {text-decoration:underline;text-underline-offset:4p
   outline:1px solid var(--muted);
   outline-offset:-1px;
 }
+
+/* Uitsnede van AFF_3571 op de vacaturekaart en de detailpagina. */
+.job-photo.dossier-portrait,.vacancy-photo.dossier-portrait {overflow:hidden;--portrait-position:left 16%}
+.job-photo.dossier-portrait img,.vacancy-photo.dossier-portrait img,.job-photo.dossier-portrait::after {
+  width:138%;
+  max-width:none;
+  object-position:left 16%;
+}

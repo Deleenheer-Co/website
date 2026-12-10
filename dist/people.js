@@ -6,6 +6,7 @@ if (photoOptions.get('portret') === 'grijs-bij-hover') {
 if (photoOptions.get('dossierfoto') === '3579') {
   const jobPhoto = document.querySelector('.job-photo[data-alternate-src]');
   if (jobPhoto) {
+    jobPhoto.classList.remove('dossier-portrait');
     jobPhoto.querySelector('img').src = jobPhoto.dataset.alternateSrc;
     jobPhoto.style.setProperty('--portrait-mask', "url('assets/aff-3579-mask.png')");
   }
